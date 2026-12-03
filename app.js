@@ -1,46 +1,200 @@
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.documentElement;
 
-  /* 1. Reading Progress Bar */
+  /* 1. Reading Progress Bar & Scroll-Aware Floating Header + Go-to-Top */
   const progressFill = document.getElementById("progress-fill");
-  window.addEventListener("scroll", () => {
-    if (!progressFill) return;
+  const siteHeader = document.getElementById("site-header");
+  const goToTopBtn = document.getElementById("go-to-top");
+  let lastScrollY = window.scrollY;
+
+  function handleScroll() {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-    progressFill.style.width = `${pct}%`;
-  }, { passive: true });
+    if (progressFill) {
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+    }
 
-  /* 2. Theme Toggle */
-  const themeBtn = document.getElementById("theme-toggle");
-  const savedTheme = localStorage.getItem("tech-roadmap-theme") || "dark";
-  root.setAttribute("data-theme", savedTheme);
-  updateThemeButton(savedTheme);
+    if (siteHeader) {
+      const pastHero = scrollTop > 120;
+      siteHeader.classList.toggle("header-scrolled", pastHero);
+      const scrollingDown = scrollTop > lastScrollY && scrollTop > 220;
+      siteHeader.classList.toggle("header-hidden", scrollingDown);
+    }
 
-  themeBtn?.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("tech-roadmap-theme", next);
-    updateThemeButton(next);
-  });
+    if (goToTopBtn) {
+      const nearBottom = scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 140;
+      goToTopBtn.hidden = scrollTop < 360 || nearBottom;
+    }
 
-  function updateThemeButton(theme) {
-    if (!themeBtn) return;
-    themeBtn.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    lastScrollY = scrollTop;
   }
 
-  /* 3. Simple vs Architect Mode Toggle */
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  handleScroll();
+
+  goToTopBtn?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* 2. Theme Toggle (Infosys Light/Alternating Default <-> Full Dark Mode) */
+  const themeBtns = [
+    document.getElementById("theme-toggle"),
+    document.getElementById("footer-theme-toggle")
+  ].filter(Boolean);
+  const savedTheme = localStorage.getItem("tech-roadmap-theme") || "infosys";
+  root.setAttribute("data-theme", savedTheme);
+  updateThemeButtons(savedTheme);
+
+  function updateThemeButtons(theme) {
+    const label = theme === "dark" ? "☀️ Infosys Light" : "🌙 Dark Surface";
+    themeBtns.forEach((btn) => {
+      btn.textContent = label;
+    });
+  }
+
+  themeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "infosys" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("tech-roadmap-theme", next);
+      updateThemeButtons(next);
+    });
+  });
+
+  /* 3. Full-Screen Navigation Drawer */
+  const navDrawer = document.getElementById("nav-drawer");
+  const openMenuBtn = document.getElementById("open-menu-btn");
+  const closeMenuBtn = document.getElementById("close-menu-btn");
+
+  function setDrawerOpen(isOpen) {
+    if (!navDrawer) return;
+    navDrawer.hidden = !isOpen;
+    openMenuBtn?.setAttribute("aria-expanded", String(isOpen));
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    if (isOpen) {
+      closeMenuBtn?.focus();
+    } else {
+      openMenuBtn?.focus();
+    }
+  }
+
+  openMenuBtn?.addEventListener("click", () => setDrawerOpen(true));
+  closeMenuBtn?.addEventListener("click", () => setDrawerOpen(false));
+  navDrawer?.querySelectorAll("a[href^='#']").forEach((link) => {
+    link.addEventListener("click", () => setDrawerOpen(false));
+  });
+
+  /* 4. Simple vs Architect Mode Toggle */
   const modeButtons = document.querySelectorAll(".mode-btn");
+  const depthStatusLabel = document.getElementById("depth-status-label");
+
   modeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       modeButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       const isArch = btn.dataset.mode === "architect";
       document.body.classList.toggle("architect-mode", isArch);
+      if (depthStatusLabel) {
+        depthStatusLabel.textContent = isArch ? "Architect Mode" : "Simple Mode";
+      }
     });
   });
 
-  /* 4. Interactive 2026-2056 Year Scrubber */
+  /* 5. Top Stories 1/8 Carousel Synced with Visual Gallery */
+  const stories = [
+    {
+      tag: "01 / 08 • Convergence Stack",
+      title: "The 2026–2056 Technology Convergence Stack",
+      desc: "Quantum processors, humanoid robotics, synthetic biology, fusion reactors, and orbital connectivity reinforce one another as one interconnected system.",
+      img: "assets/images/hero-convergence-2026-2056.jpg",
+      alt: "Convergence illustration linking quantum processor, humanoid arm, DNA helix, fusion core, and orbital satellite mesh"
+    },
+    {
+      tag: "02 / 08 • Pillar 01",
+      title: "Artificial Intelligence, World Models & Agentic Systems",
+      desc: "Autonomous AI agents collaborate around causal 3D world models simulating cities, factories, and molecules before acting.",
+      img: "assets/images/ai-agentic-world-models.jpg",
+      alt: "Isometric illustration of AI agents orbiting a 3D physics world model"
+    },
+    {
+      tag: "03 / 08 • Pillar 02",
+      title: "Physical AI, Robotics & Connected Autonomy",
+      desc: "Humanoid robots and precision agricultural drones learn millions of edge cases in virtual twins before operating safely alongside humans.",
+      img: "assets/images/physical-ai-humanoid-robotics.jpg",
+      alt: "Humanoid robot in workshop with autonomous agricultural drone and sim-to-real wireframe"
+    },
+    {
+      tag: "04 / 08 • Pillar 03",
+      title: "Next-Gen Computing: Quantum, Photonics & Post-Silicon",
+      desc: "Quantum processors tackle atomic chemistry while silicon photonics and post-quantum lattice math accelerate and secure global infrastructure.",
+      img: "assets/images/quantum-photonics-compute.jpg",
+      alt: "Quantum dilution refrigerator connected by silicon photonics to a lattice security shield"
+    },
+    {
+      tag: "05 / 08 • Pillar 04",
+      title: "Energy, Everything-to-Grid & Planetary Climate Tech",
+      desc: "EVs and buildings feed electricity back into smart grids alongside sodium-ion storage, radiative cooling roofs, SMRs, and fusion reactors.",
+      img: "assets/images/energy-fusion-smart-grid.jpg",
+      alt: "Eco-city showing EVs feeding power to buildings with cooling roofs, battery blocks, and fusion plant"
+    },
+    {
+      tag: "06 / 08 • Pillar 05",
+      title: "Biotechnology, Synthetic Biology & Longevity",
+      desc: "Precision base editing, exosome delivery across the blood-brain barrier, personalized mRNA cancer vaccines, and 3D-bioprinted organs.",
+      img: "assets/images/biotech-mrna-bioprinting.jpg",
+      alt: "DNA base editing alongside exosome nanocarriers and a glass 3D bioprinter fabricating a vascular heart"
+    },
+    {
+      tag: "07 / 08 • Pillar 06",
+      title: "Connectivity, Spatial Computing & Neural BCIs",
+      desc: "Satellite-to-6G networks power lightweight AR glasses, holographic collaboration, and closed-loop neural interfaces.",
+      img: "assets/images/connectivity-6g-bci-spatial.jpg",
+      alt: "Person in AR eyewear and neural headband interacting with floating 3D holograms and 6G satellite beams"
+    },
+    {
+      tag: "08 / 08 • Pillar 07",
+      title: "Advanced Materials, Space Infrastructure & Digital Trust",
+      desc: "Microgravity orbital factories produce ultra-pure optics while lunar rovers build habitats and cryptographic provenance verifies digital truth.",
+      img: "assets/images/space-materials-orbital-manufacturing.jpg",
+      alt: "Orbital manufacturing station, lunar 3D printing rovers, and self-healing metamaterials"
+    }
+  ];
+
+  let storyIdx = 0;
+  const storyImg = document.getElementById("story-img");
+  const storyTag = document.getElementById("story-tag");
+  const storyTitle = document.getElementById("story-title");
+  const storyDesc = document.getElementById("story-desc");
+  const storyCounter = document.getElementById("story-counter");
+  const storyThumbs = document.querySelectorAll("[data-story-index]");
+
+  function renderStory(idx) {
+    storyIdx = (idx + stories.length) % stories.length;
+    const item = stories[storyIdx];
+    if (storyImg) {
+      storyImg.src = item.img;
+      storyImg.alt = item.alt;
+    }
+    if (storyTag) storyTag.textContent = item.tag;
+    if (storyTitle) storyTitle.textContent = item.title;
+    if (storyDesc) storyDesc.textContent = item.desc;
+    if (storyCounter) storyCounter.textContent = `${storyIdx + 1} / ${stories.length}`;
+    storyThumbs.forEach((thumb) => {
+      thumb.classList.toggle("active", Number(thumb.dataset.storyIndex) === storyIdx);
+    });
+  }
+
+  document.getElementById("story-prev")?.addEventListener("click", () => renderStory(storyIdx - 1));
+  document.getElementById("story-next")?.addEventListener("click", () => renderStory(storyIdx + 1));
+  storyThumbs.forEach((thumb) => {
+    thumb.addEventListener("click", () => renderStory(Number(thumb.dataset.storyIndex || 0)));
+  });
+
+  document.getElementById("story-media")?.addEventListener("click", () => openLightboxAt(storyIdx));
+  document.getElementById("story-zoom-btn")?.addEventListener("click", () => openLightboxAt(storyIdx));
+
+  /* 6. Interactive 2026-2056 Year Scrubber */
   const yearSlider = document.getElementById("year-slider");
   const yearNum = document.getElementById("year-num");
   const yearEra = document.getElementById("year-era");
@@ -117,7 +271,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   updateTimelineYear(yearSlider?.value || 2026);
 
-  /* 5. High-Level Design (HLD) Interactive Component Inspector */
+  /* 7. High-Level Design (HLD) Interactive Component Inspector */
   const hldData = {
     "ar-bci": {
       layer: "Layer 5 • Human & Autonomous Interfaces",
@@ -266,11 +420,65 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   selectHldNode("orchestrator");
 
-  /* 6. Global Horizon Filter & Search */
-  const tabButtons = document.querySelectorAll(".tab-btn");
+  /* 8. Global Horizon Filter, Search & Hero Assistant Sync */
+  const tabButtons = document.querySelectorAll(".horizon-tabs .tab-btn");
   const searchInput = document.getElementById("tech-search");
+  const heroSearchForm = document.getElementById("hero-search-form");
+  const heroSearchInput = document.getElementById("hero-search-input");
+  const searchEmptyState = document.getElementById("search-empty-state");
   const domainCards = document.querySelectorAll(".domain-card");
   const stepBoxes = document.querySelectorAll(".step-box");
+
+  function applySearchFilter(rawQuery, shouldScroll = false) {
+    const query = rawQuery.trim().toLowerCase();
+    if (searchInput && searchInput.value !== rawQuery) {
+      searchInput.value = rawQuery;
+    }
+    if (heroSearchInput && heroSearchInput.value !== rawQuery) {
+      heroSearchInput.value = rawQuery;
+    }
+
+    let visibleCount = 0;
+    domainCards.forEach((card) => {
+      const text = card.textContent.toLowerCase();
+      const hidden = query.length > 0 && !text.includes(query);
+      card.classList.toggle("hidden", hidden);
+      if (!hidden) visibleCount += 1;
+    });
+
+    if (searchEmptyState) {
+      searchEmptyState.hidden = visibleCount > 0;
+    }
+
+    if (shouldScroll) {
+      document.getElementById("domains")?.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  searchInput?.addEventListener("input", (e) => applySearchFilter(e.target.value, false));
+
+  heroSearchForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    applySearchFilter(heroSearchInput?.value || "", true);
+  });
+
+  heroSearchInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      applySearchFilter(heroSearchInput.value, true);
+    }
+  });
+
+  document.getElementById("assistant-orb-btn")?.addEventListener("click", () => {
+    heroSearchInput?.focus();
+  });
+
+  document.querySelectorAll(".prompt-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const keyword = chip.dataset.prompt || "";
+      applySearchFilter(keyword, true);
+    });
+  });
 
   tabButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -278,11 +486,8 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.classList.add("active");
       const horizon = btn.dataset.horizon;
 
-      // When filtering by a specific horizon, switch cards to Timeline tab so user sees the highlight immediately!
       if (horizon !== "all") {
-        document.querySelectorAll(".domain-card").forEach((card) => {
-          activateCardTab(card, "timeline");
-        });
+        domainCards.forEach((card) => activateCardTab(card, "timeline"));
       }
 
       stepBoxes.forEach((box) => {
@@ -299,15 +504,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  searchInput?.addEventListener("input", (e) => {
-    const query = e.target.value.trim().toLowerCase();
-    domainCards.forEach((card) => {
-      const text = card.textContent.toLowerCase();
-      card.classList.toggle("hidden", query.length > 0 && !text.includes(query));
-    });
-  });
-
-  /* 7. Per-Card Inner Tab Switching */
+  /* 9. Per-Card Inner Tab Switching */
   function activateCardTab(card, tabName) {
     card.querySelectorAll(".card-tab").forEach((t) => {
       t.classList.toggle("active", t.dataset.tab === tabName);
@@ -323,7 +520,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* 8. Goal-Based Industry Playbook Filter */
+  /* 10. Goal-Based Industry Playbook Filter */
   const goalButtons = document.querySelectorAll(".goal-btn");
   const sectorCards = document.querySelectorAll(".sector-card");
 
@@ -343,7 +540,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* 9. Lightbox Image Gallery with Next/Prev */
+  /* 11. Lightbox Image Gallery with Next/Prev & Keyboard */
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxTitle = document.getElementById("lightbox-title");
@@ -356,26 +553,26 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentIdx = 0;
 
   function openLightboxAt(idx) {
-    if (!galleryTriggers.length || !lightbox) return;
-    currentIdx = (idx + galleryTriggers.length) % galleryTriggers.length;
-    const trigger = galleryTriggers[currentIdx];
-    const img = trigger.querySelector("img");
-    if (!img) return;
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.alt;
-    lightboxTitle.textContent = `${currentIdx + 1}/${galleryTriggers.length} • ${trigger.dataset.title || img.alt}`;
-    lightboxDesc.textContent = trigger.dataset.desc || "";
+    if (!lightbox) return;
+    const item = stories[(idx + stories.length) % stories.length];
+    currentIdx = (idx + stories.length) % stories.length;
+    lightboxImg.src = item.img;
+    lightboxImg.alt = item.alt;
+    lightboxTitle.textContent = `${currentIdx + 1}/${stories.length} • ${item.title}`;
+    lightboxDesc.textContent = item.desc;
     lightbox.classList.add("open");
   }
 
   galleryTriggers.forEach((trigger, idx) => {
-    trigger.addEventListener("click", () => openLightboxAt(idx));
+    trigger.addEventListener("click", () => {
+      const matched = stories.findIndex((s) => trigger.querySelector("img")?.getAttribute("src") === s.img);
+      openLightboxAt(matched >= 0 ? matched : idx);
+    });
   });
 
   document.querySelectorAll("[data-open-gallery]").forEach((thumb) => {
     thumb.addEventListener("click", () => {
-      const idx = Number(thumb.dataset.openGallery || 0);
-      openLightboxAt(idx);
+      openLightboxAt(Number(thumb.dataset.openGallery || 0));
     });
   });
 
@@ -391,8 +588,12 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (navDrawer && !navDrawer.hidden) setDrawerOpen(false);
+      if (lightbox?.classList.contains("open")) closeLightbox();
+      return;
+    }
     if (!lightbox?.classList.contains("open")) return;
-    if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowLeft") openLightboxAt(currentIdx - 1);
     if (e.key === "ArrowRight") openLightboxAt(currentIdx + 1);
   });
