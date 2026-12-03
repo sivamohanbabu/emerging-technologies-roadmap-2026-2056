@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Emerging Technologies &amp; Use Cases (2026–2056)</title>
-  <meta name="description" content="Interactive visual roadmap of the latest technologies and real-world use cases from 2026 through 2056 across AI, Robotics, Quantum, Energy, Biotech, 6G/BCIs, and Space." />
+  <title>Tech Horizon 2026–2056 • Interactive Visual &amp; HLD Architecture Explorer</title>
+  <meta name="description" content="Advanced interactive visual roadmap and High-Level Design (HLD) architecture for emerging technologies and use cases from 2026 to 2056." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Sticky Top Navigation -->
+  <!-- Reading Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div id="progress-fill" class="progress-fill"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
@@ -16,460 +21,633 @@
         <span>Tech Horizon 2026–2056</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#horizons">3 Horizons</a>
-        <a href="#domains">7 Tech Domains</a>
-        <a href="#convergence">How They Connect</a>
+        <a href="#time-machine">Time Slider</a>
+        <a href="#hld-architecture">HLD Architecture</a>
+        <a href="#domains">7 Visual Pillars</a>
         <a href="#sectors">Industry Playbook</a>
-        <a href="#risks">Risks &amp; Bottlenecks</a>
+        <a href="#risks">Bottlenecks</a>
       </nav>
       <div class="nav-actions">
-        <button id="theme-toggle" class="btn" type="button">☀️ Light Mode</button>
-        <a class="btn btn-primary" href="docs/latest-technologies-and-use-cases-2026-2056.md">Full Markdown</a>
+        <div class="mode-switch" role="group" aria-label="Explanation Depth">
+          <button class="mode-btn active" type="button" data-mode="simple">Simple</button>
+          <button class="mode-btn" type="button" data-mode="architect">Architect</button>
+        </div>
+        <button id="theme-toggle" class="btn" type="button">☀️ Light</button>
+        <a class="btn btn-primary" href="docs/latest-technologies-and-use-cases-2026-2056.md">Markdown</a>
       </div>
     </div>
   </header>
 
   <main id="top" class="container">
-    <!-- Hero Section -->
+    <!-- Hero Showcase -->
     <section class="hero" aria-label="Overview">
       <div class="hero-card">
         <div class="hero-content">
-          <span class="eyebrow">Visual Roadmap • 2026 → 2056</span>
-          <h1>Latest Technologies &amp; Real-World Use Cases for the Next 30 Years</h1>
-          <p>
-            Starting from 2026, technology is no longer just software on a screen. Intelligence,
-            energy, biology, robotics, and space infrastructure are merging into one interconnected stack.
-            Explore every pillar visually, filter by decade, and click any illustration to inspect it full-screen.
+          <span class="eyebrow">Visual Roadmap + HLD Architecture • 2026 → 2056</span>
+          <h1>Understand the Next 30 Years of Technology at a Glance</h1>
+          <p class="mode-simple-only">
+            Switch between <strong>Simple</strong> and <strong>Architect</strong> modes anytime. Scrub the
+            30-year timeline, inspect the 5-layer system architecture, and zoom into 8 custom illustrations
+            covering AI, Robotics, Quantum, Energy, Biotech, 6G/BCIs, and Space.
+          </p>
+          <p class="mode-architect-only">
+            <strong>Architect View Active:</strong> Explore protocol primitives (NIST ML-KEM/ML-DSA, ISO 15118 V2G,
+            Co-Packaged Optics, QEC surface codes, MCP/A2A agent orchestration) across a unified 5-layer
+            reference architecture spanning 2026 through 2056.
           </p>
           <div class="hero-stats">
             <div class="stat-pill">
-              <strong>30 Years</strong>
-              <span>2026 Baseline to 2056</span>
+              <strong>2026–2056</strong>
+              <span>Interactive Slider</span>
             </div>
             <div class="stat-pill">
-              <strong>7 Pillars</strong>
-              <span>Illustrated Deep Dives</span>
+              <strong>5-Layer HLD</strong>
+              <span>15 Clickable Nodes</span>
             </div>
             <div class="stat-pill">
-              <strong>24+ Use Cases</strong>
-              <span>Across 6 Major Sectors</span>
+              <strong>8 Visuals</strong>
+              <span>Zoomable Gallery</span>
+            </div>
+            <div class="stat-pill">
+              <strong>24+ Cases</strong>
+              <span>6 Global Sectors</span>
             </div>
           </div>
           <div class="hero-cta">
-            <a href="#domains" class="btn btn-primary">Explore Visual Domains</a>
-            <a href="#convergence" class="btn">See How Technologies Connect</a>
+            <a href="#hld-architecture" class="btn btn-primary">Explore HLD Architecture</a>
+            <a href="#time-machine" class="btn">Scrub 2026–2056 Timeline</a>
+            <a href="#domains" class="btn">Browse 7 Pillars</a>
           </div>
         </div>
         <div
           class="hero-media"
           data-lightbox
           data-title="The 2026–2056 Technology Convergence Stack"
-          data-desc="Quantum processors, humanoid robotics, synthetic biology, fusion reactors, and orbital connectivity reinforce one another as a single interconnected system."
+          data-desc="Quantum processors, humanoid robotics, synthetic biology, fusion reactors, and orbital connectivity reinforce one another as one interconnected system."
         >
           <img
             src="assets/images/hero-convergence-2026-2056.jpg"
-            alt="Illustration showing the convergence of quantum computing, humanoid robotics, DNA biotechnology, fusion energy, and orbital networks from 2026 to 2056"
+            alt="Convergence illustration linking quantum processor, humanoid arm, DNA helix, fusion core, and orbital satellite mesh"
           />
-          <span class="img-badge">Click to zoom</span>
+          <span class="img-badge">1 / 8 • Click to zoom</span>
+        </div>
+      </div>
+
+      <!-- 8-Image Visual Thumbnail Strip -->
+      <div class="gallery-strip" aria-label="Quick Visual Gallery">
+        <button class="thumb-btn" type="button" data-open-gallery="0">
+          <img src="assets/images/hero-convergence-2026-2056.jpg" alt="Convergence Stack" loading="lazy" />
+          <span>00 Convergence</span>
+        </button>
+        <button class="thumb-btn" type="button" data-open-gallery="1">
+          <img src="assets/images/ai-agentic-world-models.jpg" alt="AI World Models" loading="lazy" />
+          <span>01 AI &amp; Agents</span>
+        </button>
+        <button class="thumb-btn" type="button" data-open-gallery="2">
+          <img src="assets/images/physical-ai-humanoid-robotics.jpg" alt="Physical AI Robotics" loading="lazy" />
+          <span>02 Robotics</span>
+        </button>
+        <button class="thumb-btn" type="button" data-open-gallery="3">
+          <img src="assets/images/quantum-photonics-compute.jpg" alt="Quantum and Photonics" loading="lazy" />
+          <span>03 Quantum</span>
+        </button>
+        <button class="thumb-btn" type="button" data-open-gallery="4">
+          <img src="assets/images/energy-fusion-smart-grid.jpg" alt="Energy and Fusion" loading="lazy" />
+          <span>04 Energy Grid</span>
+        </button>
+        <button class="thumb-btn" type="button" data-open-gallery="5">
+          <img src="assets/images/biotech-mrna-bioprinting.jpg" alt="Biotech and Bioprinting" loading="lazy" />
+          <span>05 Biotech</span>
+        </button>
+        <button class="thumb-btn" type="button" data-open-gallery="6">
+          <img src="assets/images/connectivity-6g-bci-spatial.jpg" alt="6G and BCIs" loading="lazy" />
+          <span>06 6G &amp; BCIs</span>
+        </button>
+        <button class="thumb-btn" type="button" data-open-gallery="7">
+          <img src="assets/images/space-materials-orbital-manufacturing.jpg" alt="Space Manufacturing" loading="lazy" />
+          <span>07 Space &amp; Mat</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive 2026-2056 Year Scrubber -->
+    <section id="time-machine">
+      <div class="section-header">
+        <div>
+          <h2>Interactive 30-Year Time Machine (2026 → 2056)</h2>
+          <p>Drag the year slider or pick a milestone year to see what becomes mainstream across all four foundational layers.</p>
+        </div>
+      </div>
+
+      <div class="timeline-studio">
+        <div class="slider-top">
+          <div class="year-display">
+            <span id="year-num" class="year-num">2026</span>
+            <span id="year-era" class="year-era">Horizon 1 • Commercialization &amp; Infrastructure Crunch</span>
+          </div>
+          <div class="year-presets">
+            <button class="preset-btn active" type="button" data-year="2026">2026 Baseline</button>
+            <button class="preset-btn" type="button" data-year="2030">2030</button>
+            <button class="preset-btn" type="button" data-year="2035">2035</button>
+            <button class="preset-btn" type="button" data-year="2045">2045</button>
+            <button class="preset-btn" type="button" data-year="2056">2056</button>
+          </div>
+        </div>
+
+        <div class="range-wrap">
+          <input id="year-slider" class="year-range" type="range" min="2026" max="2056" value="2026" aria-label="Select year between 2026 and 2056" />
+          <div class="range-ticks">
+            <span>2026</span><span>2032</span><span>2038</span><span>2044</span><span>2050</span><span>2056</span>
+          </div>
+        </div>
+
+        <div class="snapshot-grid">
+          <div class="snapshot-card">
+            <strong>AI &amp; Robotics</strong>
+            <p id="snap-ai"></p>
+          </div>
+          <div class="snapshot-card">
+            <strong>Compute &amp; Trust</strong>
+            <p id="snap-compute"></p>
+          </div>
+          <div class="snapshot-card">
+            <strong>Energy &amp; Space</strong>
+            <p id="snap-energy"></p>
+          </div>
+          <div class="snapshot-card">
+            <strong>Biotech &amp; Interfaces</strong>
+            <p id="snap-bio"></p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3 Horizons Overview & Filter Controls -->
-    <section id="horizons">
+    <!-- High-Level Design (HLD) Interactive System Architecture -->
+    <section id="hld-architecture">
       <div class="section-header">
         <div>
-          <h2>Three Horizons of Transformation (2026–2056)</h2>
-          <p>Select a decade below to spotlight when each technology moves from early deployment to planetary scale, or search by keyword.</p>
+          <h2>High-Level Design (HLD) System Architecture</h2>
+          <p>How all 2026–2056 technologies fit together as a single end-to-end engineering stack. Click any component block to inspect its role, protocols, bottlenecks, and 30-year evolution.</p>
+        </div>
+      </div>
+
+      <div class="hld-shell">
+        <div class="hld-diagram" role="region" aria-label="5-Layer High-Level Architecture Diagram">
+          <div class="hld-flows-bar">
+            <span class="flow-chip">↑ Telemetry &amp; Bio/Sensor Stream</span>
+            <span class="flow-chip">↓ Actuation &amp; Policy Control</span>
+            <span class="flow-chip">⚡ Bidirectional Energy &amp; Thermal Bus</span>
+            <span class="flow-chip">🔐 End-to-End PQC &amp; Provenance Plane</span>
+          </div>
+
+          <!-- Layer 5 -->
+          <div class="hld-layer">
+            <div class="hld-layer-head">
+              <span class="hld-layer-title">Layer 5 • Human &amp; Autonomous Experience</span>
+              <span class="hld-layer-tag">Edge I/O &amp; Spatial UX</span>
+            </div>
+            <div class="hld-nodes">
+              <button class="hld-node" type="button" data-hld="ar-bci">
+                <strong>AR &amp; Neural BCIs</strong>
+                <span>OpenXR, Closed-Loop Neuro</span>
+              </button>
+              <button class="hld-node" type="button" data-hld="holographic">
+                <strong>Holographic Tele-Ops</strong>
+                <span>Volumetric &amp; Haptic &lt;5ms</span>
+              </button>
+              <button class="hld-node" type="button" data-hld="agent-ui">
+                <strong>Intent Agent Copilots</strong>
+                <span>Goal Delegation &amp; Receipts</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hld-connector">⇅ Intent Down / Verified Context Up ⇅</div>
+
+          <!-- Layer 4 -->
+          <div class="hld-layer">
+            <div class="hld-layer-head">
+              <span class="hld-layer-title">Layer 4 • Agentic Intelligence &amp; Simulation</span>
+              <span class="hld-layer-tag">Reasoning &amp; Safety Control Plane</span>
+            </div>
+            <div class="hld-nodes">
+              <button class="hld-node active" type="button" data-hld="orchestrator">
+                <strong>Multi-Agent Orchestrator</strong>
+                <span>A2A, MCP, Tool Workflows</span>
+              </button>
+              <button class="hld-node" type="button" data-hld="world-models">
+                <strong>Causal World Models</strong>
+                <span>3D Physics Digital Twins</span>
+              </button>
+              <button class="hld-node" type="button" data-hld="interpretability">
+                <strong>Interpretability Guardrails</strong>
+                <span>Circuit Probes &amp; Proofs</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hld-connector">⇅ Encrypted Policy Execution &amp; Global Mesh ⇅</div>
+
+          <!-- Layer 3 -->
+          <div class="hld-layer">
+            <div class="hld-layer-head">
+              <span class="hld-layer-title">Layer 3 • Trust, Security &amp; Connectivity Fabric</span>
+              <span class="hld-layer-tag">Zero-Trust &amp; 6G Transport</span>
+            </div>
+            <div class="hld-nodes">
+              <button class="hld-node" type="button" data-hld="pqc">
+                <strong>Post-Quantum &amp; Provenance</strong>
+                <span>ML-KEM/DSA, C2PA Signing</span>
+              </button>
+              <button class="hld-node" type="button" data-hld="confidential">
+                <strong>Confidential TEEs &amp; Sovereign</strong>
+                <span>Encrypted RAM, Geopatriation</span>
+              </button>
+              <button class="hld-node" type="button" data-hld="6g-leo">
+                <strong>6G Sensing + LEO Mesh</strong>
+                <span>ISAC Radar, Optical Sat Links</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hld-connector">⇅ Hardware Acceleration &amp; Physical Dispatch ⇅</div>
+
+          <!-- Layer 2 -->
+          <div class="hld-layer">
+            <div class="hld-layer-head">
+              <span class="hld-layer-title">Layer 2 • Compute, Actuation &amp; Bio-Foundries</span>
+              <span class="hld-layer-tag">Execution Engines</span>
+            </div>
+            <div class="hld-nodes">
+              <button class="hld-node" type="button" data-hld="photonic-quantum">
+                <strong>Photonic AI &amp; Logical QPUs</strong>
+                <span>Co-Packaged Optics, QEC</span>
+              </button>
+              <button class="hld-node" type="button" data-hld="humanoids">
+                <strong>Sim-to-Real Humanoids</strong>
+                <span>VLA Models, Tactile Fleets</span>
+              </button>
+              <button class="hld-node" type="button" data-hld="bio-foundry">
+                <strong>Bio-Foundries &amp; Bioprinters</strong>
+                <span>mRNA, Base Edit, Vascular 3D</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hld-connector">⇅ Baseload Power, Cooling &amp; Raw Materials ⇅</div>
+
+          <!-- Layer 1 -->
+          <div class="hld-layer">
+            <div class="hld-layer-head">
+              <span class="hld-layer-title">Layer 1 • Energy, Materials &amp; Orbital Foundation</span>
+              <span class="hld-layer-tag">Physical &amp; Planetary Substrate</span>
+            </div>
+            <div class="hld-nodes">
+              <button class="hld-node" type="button" data-hld="v2g-storage">
+                <strong>Everything-to-Grid &amp; Na-Ion</strong>
+                <span>ISO 15118 V2G, DLE Brine</span>
+              </button>
+              <button class="hld-node" type="button" data-hld="smr-fusion">
+                <strong>SMRs, Fusion &amp; Cooling</strong>
+                <span>Baseload Heat, PFAS Cleanup</span>
+              </button>
+              <button class="hld-node" type="button" data-hld="orbital-mat">
+                <strong>Orbital Fab &amp; Smart Matter</strong>
+                <span>Microgravity, Self-Healing</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Component Inspector -->
+        <aside class="hld-inspector" aria-live="polite">
+          <span id="ins-layer" class="inspector-badge">Layer 4 • Agentic Intelligence</span>
+          <h3 id="ins-title">Multi-Agent Orchestration Bus</h3>
+
+          <div class="inspector-block">
+            <strong>Architectural Role</strong>
+            <p id="ins-role"></p>
+          </div>
+          <div class="inspector-block">
+            <strong>Core Protocols &amp; Primitives</strong>
+            <p id="ins-protocols"></p>
+          </div>
+          <div class="inspector-block">
+            <strong>Primary Bottleneck</strong>
+            <p id="ins-bottleneck"></p>
+          </div>
+          <div class="inspector-block">
+            <strong>2026 → 2056 Evolution</strong>
+            <p id="ins-evolution"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7 Illustrated Technology Domains -->
+    <section id="domains">
+      <div class="section-header">
+        <div>
+          <h2>7 Core Technology Pillars (Visual Explorer)</h2>
+          <p>Filter by horizon, search keywords, or switch tabs inside each card between Overview, 30-Year Roadmap, and Use Cases.</p>
         </div>
       </div>
 
       <div class="controls-bar">
         <div class="horizon-tabs" role="tablist" aria-label="Filter by Horizon">
-          <button class="tab-btn active" type="button" data-horizon="all">All Horizons (2026–2056)</button>
-          <button class="tab-btn" type="button" data-horizon="h1">Horizon 1: 2026–2030</button>
-          <button class="tab-btn" type="button" data-horizon="h2">Horizon 2: 2031–2040</button>
-          <button class="tab-btn" type="button" data-horizon="h3">Horizon 3: 2041–2056</button>
+          <button class="tab-btn active" type="button" data-horizon="all">All Horizons</button>
+          <button class="tab-btn" type="button" data-horizon="h1">H1: 2026–2030</button>
+          <button class="tab-btn" type="button" data-horizon="h2">H2: 2031–2040</button>
+          <button class="tab-btn" type="button" data-horizon="h3">H3: 2041–2056</button>
         </div>
         <div class="search-box">
-          <input
-            id="tech-search"
-            type="search"
-            placeholder="Search (e.g., fusion, mRNA, humanoid, 6G, quantum)..."
-            aria-label="Search technologies and use cases"
-          />
-        </div>
-      </div>
-
-      <div class="horizon-cards">
-        <article class="horizon-card" data-horizon="h1">
-          <span class="horizon-tag tag-h1">Horizon 1 • 2026–2030</span>
-          <h3>Commercialization &amp; Infrastructure Crunch</h3>
-          <p>
-            Agentic AI, world models, sim-to-real robots, sodium-ion &amp; Everything-to-Grid power,
-            base editing, mRNA oncology, SMRs, and urgent post-quantum security upgrades.
-          </p>
-        </article>
-        <article class="horizon-card" data-horizon="h2">
-          <span class="horizon-tag tag-h2">Horizon 2 • 2031–2040</span>
-          <h3>Systemic Convergence &amp; Scaling</h3>
-          <p>
-            Fault-tolerant logical qubits, general-purpose humanoids in eldercare &amp; construction,
-            6G sensing networks, photonic data centers, and commercial fusion pilot plants.
-          </p>
-        </article>
-        <article class="horizon-card" data-horizon="h3">
-          <span class="horizon-tag tag-h3">Horizon 3 • 2041–2056</span>
-          <h3>Post-Scarcity &amp; Planetary Engineering</h3>
-          <p>
-            Grid-scale fusion baseload, whole-organ 3D bioprinting, molecular manufacturing,
-            orbital microgravity factories, and bidirectional high-bandwidth neural interfaces.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 7 Illustrated Tech Domains -->
-    <section id="domains">
-      <div class="section-header">
-        <div>
-          <h2>7 Core Technology Domains (Visual Deep Dives)</h2>
-          <p>Each card pairs a visual model with a plain-English explanation, 30-year timeline, and real-world applications.</p>
+          <input id="tech-search" type="search" placeholder="Search (e.g., fusion, mRNA, lattice, 6G, lunar)..." aria-label="Search technology pillars" />
         </div>
       </div>
 
       <div class="domain-grid">
-        <!-- Domain 1: AI & World Models -->
+        <!-- Pillar 1 -->
         <article class="domain-card">
-          <div
-            class="domain-image-wrap"
-            data-lightbox
-            data-title="1. Artificial Intelligence, World Models & Agentic Systems"
-            data-desc="Autonomous AI agents collaborate around causal 3D world models that simulate cities, factories, and molecules before acting."
-          >
-            <img
-              src="assets/images/ai-agentic-world-models.jpg"
-              alt="Isometric illustration of collaborative AI agent nodes orbiting a 3D physics world model of a city, factory, and molecule"
-              loading="lazy"
-            />
-            <span class="img-badge">Click to zoom</span>
+          <div class="domain-image-wrap" data-lightbox data-title="1. Artificial Intelligence, World Models & Agentic Systems" data-desc="Autonomous AI agents collaborate around causal 3D world models simulating cities, factories, and molecules before acting.">
+            <img src="assets/images/ai-agentic-world-models.jpg" alt="Isometric illustration of AI agents orbiting a 3D physics world model" loading="lazy" />
+            <span class="img-badge">2 / 8 • Click to zoom</span>
           </div>
           <div class="domain-body">
             <div class="domain-title-row">
-              <h3>Artificial Intelligence, World Models &amp; Agentic Systems</h3>
+              <h3>AI, World Models &amp; Agentic Systems</h3>
               <span class="domain-num">Pillar 01</span>
             </div>
-            <div class="plain-explainer">
-              <strong>Simple Idea:</strong> Instead of humans typing single prompts into chatbots, teams of specialized AI agents plan multi-step work and use physics-aware “world models” to test consequences before acting.
+            <div class="card-tabs" role="tablist">
+              <button class="card-tab active" type="button" data-tab="overview">Overview</button>
+              <button class="card-tab" type="button" data-tab="timeline">2026–2056</button>
+              <button class="card-tab" type="button" data-tab="usecases">Use Cases</button>
             </div>
-            <div class="timeline-steps">
-              <div class="step-box" data-horizon="h1">
-                <span class="step-label">2026–2030 (Now)</span>
-                Multi-agent workflows, generative coding, domain-specific models, and mechanistic interpretability opening the AI “black box.”
+            <div class="card-panel active" data-panel="overview">
+              <div class="plain-explainer">
+                <strong>Plain English:</strong> AI graduates from answering single questions to teams of specialized agents that plan, write verified software, and test physical cause-and-effect inside virtual “world models.”
               </div>
-              <div class="step-box" data-horizon="h2">
-                <span class="step-label">2031–2040</span>
-                Continuous self-verifying enterprise software and real-time digital twins predicting supply-chain and factory outcomes.
-              </div>
-              <div class="step-box" data-horizon="h3">
-                <span class="step-label">2041–2056</span>
-                Closed-loop scientific discovery engines autonomously running hypothesis, simulation, and robotic lab validation.
+              <div class="arch-spec-box mode-architect-only">
+                <strong>Architect Specs:</strong> Multi-agent A2A/MCP tool buses, formal proof synthesis, sparse-autoencoder mechanistic interpretability, and causal rollout trees.
               </div>
             </div>
-            <div class="use-cases-box">
-              <h4>Key Use Cases</h4>
+            <div class="card-panel" data-panel="timeline">
+              <div class="timeline-steps">
+                <div class="step-box" data-horizon="h1"><span class="step-label">2026–2030</span>Multi-agent workflows, generative coding, domain models, mechanistic interpretability.</div>
+                <div class="step-box" data-horizon="h2"><span class="step-label">2031–2040</span>Self-verifying enterprise software and real-time causal city/factory digital twins.</div>
+                <div class="step-box" data-horizon="h3"><span class="step-label">2041–2056</span>Autonomous closed-loop scientific discovery pairing AI with robotic wet labs.</div>
+              </div>
+            </div>
+            <div class="card-panel" data-panel="usecases">
               <ul class="use-case-list">
-                <li><strong>Autonomous Legacy Modernization:</strong> Migrating critical banking &amp; aviation systems with formal security proofs.</li>
-                <li><strong>Closed-Loop R&amp;D:</strong> Discovering new battery catalysts and alloys in robotic wet labs.</li>
-                <li><strong>Real-Time Disaster Routing:</strong> Running thousands of physical counterfactuals during grid or storm emergencies.</li>
+                <li><strong>Autonomous Legacy Migration:</strong> Modernizing banking &amp; aviation systems with formal security proofs.</li>
+                <li><strong>Closed-Loop R&amp;D:</strong> Discovering new battery catalysts and alloys via automated lab robotics.</li>
+                <li><strong>Real-Time Disaster Routing:</strong> Running thousands of physical counterfactuals during storms or outages.</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <!-- Domain 2: Physical AI & Robotics -->
+        <!-- Pillar 2 -->
         <article class="domain-card">
-          <div
-            class="domain-image-wrap"
-            data-lightbox
-            data-title="2. Physical AI, Robotics & Connected Autonomy"
-            data-desc="Humanoid robots and precision agricultural drones learn millions of physical tasks in virtual physics twins before operating safely alongside people."
-          >
-            <img
-              src="assets/images/physical-ai-humanoid-robotics.jpg"
-              alt="Humanoid robot in a modern workshop alongside an autonomous agricultural drone and a translucent sim-to-real digital twin wireframe"
-              loading="lazy"
-            />
-            <span class="img-badge">Click to zoom</span>
+          <div class="domain-image-wrap" data-lightbox data-title="2. Physical AI, Robotics & Connected Autonomy" data-desc="Humanoid robots and precision agricultural drones learn millions of edge cases in virtual twins before operating safely alongside humans.">
+            <img src="assets/images/physical-ai-humanoid-robotics.jpg" alt="Humanoid robot in workshop with autonomous agricultural drone and sim-to-real wireframe" loading="lazy" />
+            <span class="img-badge">3 / 8 • Click to zoom</span>
           </div>
           <div class="domain-body">
             <div class="domain-title-row">
-              <h3>Physical AI, Robotics &amp; Connected Autonomy</h3>
+              <h3>Physical AI, Robotics &amp; Autonomy</h3>
               <span class="domain-num">Pillar 02</span>
             </div>
-            <div class="plain-explainer">
-              <strong>Simple Idea:</strong> AI moves off the screen into bodies—robots practice millions of edge cases in virtual reality (“sim-to-real”) so they can adapt safely in messy human environments.
+            <div class="card-tabs" role="tablist">
+              <button class="card-tab active" type="button" data-tab="overview">Overview</button>
+              <button class="card-tab" type="button" data-tab="timeline">2026–2056</button>
+              <button class="card-tab" type="button" data-tab="usecases">Use Cases</button>
             </div>
-            <div class="timeline-steps">
-              <div class="step-box" data-horizon="h1">
-                <span class="step-label">2026–2030 (Now)</span>
-                Sim-to-real transfer, early humanoid workers in warehouses/factories, and autonomous inspection &amp; farm drones.
+            <div class="card-panel active" data-panel="overview">
+              <div class="plain-explainer">
+                <strong>Plain English:</strong> Robots practice millions of movements inside virtual physics simulators (“sim-to-real”) so they can safely walk, grip fragile items, and work alongside people.
               </div>
-              <div class="step-box" data-horizon="h2">
-                <span class="step-label">2031–2040</span>
-                Lower-cost tactile sensors bring general-purpose robots into hospitals, construction sites, and retail logistics.
-              </div>
-              <div class="step-box" data-horizon="h3">
-                <span class="step-label">2041–2056</span>
-                Dexterous eldercare companions, self-maintaining construction swarms, and autonomous off-world builders.
+              <div class="arch-spec-box mode-architect-only">
+                <strong>Architect Specs:</strong> Vision-Language-Action (VLA) foundation policies, synthetic domain randomization, tactile force-torque control loops, and edge NPUs.
               </div>
             </div>
-            <div class="use-cases-box">
-              <h4>Key Use Cases</h4>
+            <div class="card-panel" data-panel="timeline">
+              <div class="timeline-steps">
+                <div class="step-box" data-horizon="h1"><span class="step-label">2026–2030</span>Sim-to-real transfer, warehouse/factory humanoids, autonomous farm &amp; inspection drones.</div>
+                <div class="step-box" data-horizon="h2"><span class="step-label">2031–2040</span>Low-cost tactile sensors bringing general-purpose robots to hospitals &amp; construction.</div>
+                <div class="step-box" data-horizon="h3"><span class="step-label">2041–2056</span>Dexterous eldercare companions, construction swarms, and off-world builders.</div>
+              </div>
+            </div>
+            <div class="card-panel" data-panel="usecases">
               <ul class="use-case-list">
-                <li><strong>Eldercare &amp; Independent Living:</strong> Mobility assistance, fall prevention, and daily home help for aging societies.</li>
-                <li><strong>Lights-Out Flexible Factories:</strong> Assembly lines reconfigured overnight without manual retooling.</li>
-                <li><strong>Hazardous Operations:</strong> Decommissioning nuclear sites, wildfire mitigation, and deep-sea pipeline repair.</li>
+                <li><strong>Eldercare &amp; Independence:</strong> Mobility aid, fall prevention, and daily home assistance.</li>
+                <li><strong>Lights-Out Flexible Factories:</strong> Overnight retooling for custom hardware manufacturing.</li>
+                <li><strong>Hazardous Remediation:</strong> Nuclear decommissioning, wildfire response, and deep-sea repair.</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <!-- Domain 3: Next-Gen Computing & Quantum -->
+        <!-- Pillar 3 -->
         <article class="domain-card">
-          <div
-            class="domain-image-wrap"
-            data-lightbox
-            data-title="3. Next-Gen Computing: Quantum, Photonics & Post-Silicon"
-            data-desc="Quantum processors tackle atomic-scale chemistry while silicon photonics and post-quantum lattice encryption secure and accelerate global data centers."
-          >
-            <img
-              src="assets/images/quantum-photonics-compute.jpg"
-              alt="Golden quantum dilution refrigerator connected by glowing silicon photonic fibers to a geometric lattice cryptography shield"
-              loading="lazy"
-            />
-            <span class="img-badge">Click to zoom</span>
+          <div class="domain-image-wrap" data-lightbox data-title="3. Next-Gen Computing: Quantum, Photonics & Post-Silicon" data-desc="Quantum processors tackle atomic chemistry while silicon photonics and post-quantum lattice math accelerate and secure global infrastructure.">
+            <img src="assets/images/quantum-photonics-compute.jpg" alt="Quantum dilution refrigerator connected by silicon photonics to a lattice security shield" loading="lazy" />
+            <span class="img-badge">4 / 8 • Click to zoom</span>
           </div>
           <div class="domain-body">
             <div class="domain-title-row">
-              <h3>Next-Gen Computing: Quantum &amp; Photonics</h3>
+              <h3>Quantum, Photonics &amp; Post-Silicon</h3>
               <span class="domain-num">Pillar 03</span>
             </div>
-            <div class="plain-explainer">
-              <strong>Simple Idea:</strong> Traditional silicon chips hit heat and physics walls. Light-based photonics speed up AI clusters, quantum computers simulate exact molecules, and lattice math locks out future quantum hackers.
+            <div class="card-tabs" role="tablist">
+              <button class="card-tab active" type="button" data-tab="overview">Overview</button>
+              <button class="card-tab" type="button" data-tab="timeline">2026–2056</button>
+              <button class="card-tab" type="button" data-tab="usecases">Use Cases</button>
             </div>
-            <div class="timeline-steps">
-              <div class="step-box" data-horizon="h1">
-                <span class="step-label">2026–2030 (Now)</span>
-                Hybrid quantum chemistry simulation, confidential computing enclaves, and enterprise migration to lattice-based post-quantum cryptography.
+            <div class="card-panel active" data-panel="overview">
+              <div class="plain-explainer">
+                <strong>Plain English:</strong> Copper wires overheat at AI scale, so chips switch to laser light (photonics); quantum computers model exact molecules; and new lattice encryption defeats future quantum decryption.
               </div>
-              <div class="step-box" data-horizon="h2">
-                <span class="step-label">2031–2040</span>
-                Error-corrected logical qubits and optical/photonic interconnects cutting AI data-center energy per bit.
-              </div>
-              <div class="step-box" data-horizon="h3">
-                <span class="step-label">2041–2056</span>
-                Fault-tolerant quantum networks, brain-like neuromorphic edge chips, and millennia-scale DNA archival storage.
+              <div class="arch-spec-box mode-architect-only">
+                <strong>Architect Specs:</strong> Co-packaged silicon photonics (CPO), surface/LDPC quantum error correction, hardware TEEs, and NIST ML-KEM / ML-DSA lattice cryptography.
               </div>
             </div>
-            <div class="use-cases-box">
-              <h4>Key Use Cases</h4>
+            <div class="card-panel" data-panel="timeline">
+              <div class="timeline-steps">
+                <div class="step-box" data-horizon="h1"><span class="step-label">2026–2030</span>Hybrid quantum chemistry sims, confidential TEEs, urgent lattice PQC rollout.</div>
+                <div class="step-box" data-horizon="h2"><span class="step-label">2031–2040</span>Error-corrected logical qubits and optical interconnects inside hyperscale AI clusters.</div>
+                <div class="step-box" data-horizon="h3"><span class="step-label">2041–2056</span>Fault-tolerant quantum networks, neuromorphic edge chips, DNA archival storage.</div>
+              </div>
+            </div>
+            <div class="card-panel" data-panel="usecases">
               <ul class="use-case-list">
-                <li><strong>Clean Fertilizer &amp; Catalysts:</strong> Simulating room-pressure nitrogen fixation to cut global industrial emissions.</li>
-                <li><strong>Quantum-Safe Finance:</strong> Protecting multi-decade banking, healthcare, and defense records from “harvest now, decrypt later.”</li>
-                <li><strong>Milliwatt Edge Sensors:</strong> Neuromorphic vision/audio chips inside drones, prosthetics, and satellites.</li>
+                <li><strong>Clean Fertilizer Catalysts:</strong> Simulating room-pressure nitrogen fixation to slash global emissions.</li>
+                <li><strong>Quantum-Safe Finance &amp; Gov:</strong> Defeating “harvest now, decrypt later” threats on multi-decade data.</li>
+                <li><strong>Milliwatt Edge AI:</strong> Brain-inspired neuromorphic vision/audio inside drones and prosthetics.</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <!-- Domain 4: Energy, Grids & Climate -->
+        <!-- Pillar 4 -->
         <article class="domain-card">
-          <div
-            class="domain-image-wrap"
-            data-lightbox
-            data-title="4. Energy, Everything-to-Grid & Planetary Climate Tech"
-            data-desc="EVs and buildings feed power back into smart grids alongside sodium-ion storage, radiative cooling roofs, SMRs, and future fusion plants."
-          >
-            <img
-              src="assets/images/energy-fusion-smart-grid.jpg"
-              alt="Cutaway eco-city showing EVs feeding power into smart buildings with cooling roofs, battery parks, and a clean fusion energy core"
-              loading="lazy"
-            />
-            <span class="img-badge">Click to zoom</span>
+          <div class="domain-image-wrap" data-lightbox data-title="4. Energy, Everything-to-Grid & Planetary Climate Tech" data-desc="EVs and buildings feed electricity back into smart grids alongside sodium-ion storage, radiative cooling roofs, SMRs, and fusion reactors.">
+            <img src="assets/images/energy-fusion-smart-grid.jpg" alt="Eco-city showing EVs feeding power to buildings with cooling roofs, battery blocks, and fusion plant" loading="lazy" />
+            <span class="img-badge">5 / 8 • Click to zoom</span>
           </div>
           <div class="domain-body">
             <div class="domain-title-row">
               <h3>Energy, Grids &amp; Climate Engineering</h3>
               <span class="domain-num">Pillar 04</span>
             </div>
-            <div class="plain-explainer">
-              <strong>Simple Idea:</strong> AI data centers and electrification demand massive clean power. Cars and buildings become active grid batteries (“Everything-to-Grid”), while next-gen nuclear and fusion supply steady zero-carbon heat and electricity.
+            <div class="card-tabs" role="tablist">
+              <button class="card-tab active" type="button" data-tab="overview">Overview</button>
+              <button class="card-tab" type="button" data-tab="timeline">2026–2056</button>
+              <button class="card-tab" type="button" data-tab="usecases">Use Cases</button>
             </div>
-            <div class="timeline-steps">
-              <div class="step-box" data-horizon="h1">
-                <span class="step-label">2026–2030 (Now)</span>
-                Everything-to-Grid (V2G/B2G), low-cost sodium-ion batteries, Direct Lithium Extraction (DLE), SMRs, radiative cooling, and PFAS water destruction.
+            <div class="card-panel active" data-panel="overview">
+              <div class="plain-explainer">
+                <strong>Plain English:</strong> Cars and buildings turn into active grid batteries (“Everything-to-Grid”), salt-based batteries cut lithium bottlenecks, and compact nuclear plus fusion deliver steady 24/7 clean power.
               </div>
-              <div class="step-box" data-horizon="h2">
-                <span class="step-label">2031–2040</span>
-                Multi-day iron-air &amp; thermal storage, co-located SMRs for data centers, and first commercial fusion pilot plants.
-              </div>
-              <div class="step-box" data-horizon="h3">
-                <span class="step-label">2041–2056</span>
-                Abundant baseload fusion grids, superconducting transmission lines, and gigaton-scale carbon &amp; ocean restoration.
+              <div class="arch-spec-box mode-architect-only">
+                <strong>Architect Specs:</strong> ISO 15118 bidirectional V2G, sodium-ion &amp; iron-air LDES, Direct Lithium Extraction (DLE), HALEU SMRs, passive radiative metamaterials, and supercritical PFAS oxidation.
               </div>
             </div>
-            <div class="use-cases-box">
-              <h4>Key Use Cases</h4>
+            <div class="card-panel" data-panel="timeline">
+              <div class="timeline-steps">
+                <div class="step-box" data-horizon="h1"><span class="step-label">2026–2030</span>Everything-to-Grid V2G, sodium-ion storage, DLE, SMRs, radiative cooling, PFAS destruction.</div>
+                <div class="step-box" data-horizon="h2"><span class="step-label">2031–2040</span>Multi-day iron-air &amp; thermal storage, co-located data-center SMRs, fusion pilot plants.</div>
+                <div class="step-box" data-horizon="h3"><span class="step-label">2041–2056</span>Abundant fusion baseload, superconducting transmission lines, gigaton carbon removal.</div>
+              </div>
+            </div>
+            <div class="card-panel" data-panel="usecases">
               <ul class="use-case-list">
-                <li><strong>Virtual Power Plants (VPPs):</strong> Millions of parked EVs stabilizing city grids in sub-second intervals.</li>
-                <li><strong>Zero-Energy Urban Cooling:</strong> Passive radiative roof materials reflecting heat to space without electricity.</li>
-                <li><strong>Forever-Chemical Cleanup:</strong> Destroying PFAS and microplastics in municipal water supplies.</li>
+                <li><strong>Virtual Power Plants (VPPs):</strong> Millions of parked EVs stabilizing grids in sub-second intervals.</li>
+                <li><strong>Zero-Electricity Cooling:</strong> Radiative roof materials reflecting heat directly to deep space.</li>
+                <li><strong>Forever-Chemical Cleanup:</strong> Destroying PFAS and microplastics in municipal water systems.</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <!-- Domain 5: Biotechnology & Longevity -->
+        <!-- Pillar 5 -->
         <article class="domain-card">
-          <div
-            class="domain-image-wrap"
-            data-lightbox
-            data-title="5. Biotechnology, Synthetic Biology & Longevity"
-            data-desc="Precision base editing, exosome delivery across the blood-brain barrier, personalized mRNA cancer vaccines, and 3D-bioprinted organs."
-          >
-            <img
-              src="assets/images/biotech-mrna-bioprinting.jpg"
-              alt="Translucent DNA helix undergoing precision base editing alongside spherical exosome nanocarriers and a glass 3D bioprinter fabricating a vascular heart"
-              loading="lazy"
-            />
-            <span class="img-badge">Click to zoom</span>
+          <div class="domain-image-wrap" data-lightbox data-title="5. Biotechnology, Synthetic Biology & Longevity" data-desc="Precision base editing, exosome delivery across the blood-brain barrier, personalized mRNA cancer vaccines, and 3D-bioprinted organs.">
+            <img src="assets/images/biotech-mrna-bioprinting.jpg" alt="DNA base editing alongside exosome nanocarriers and a glass 3D bioprinter fabricating a vascular heart" loading="lazy" />
+            <span class="img-badge">6 / 8 • Click to zoom</span>
           </div>
           <div class="domain-body">
             <div class="domain-title-row">
-              <h3>Biotechnology, Synthetic Biology &amp; Longevity</h3>
+              <h3>Biotechnology, SynBio &amp; Longevity</h3>
               <span class="domain-num">Pillar 05</span>
             </div>
-            <div class="plain-explainer">
-              <strong>Simple Idea:</strong> Biology becomes programmable like software—doctors fix single DNA typos, train your immune system against your exact tumor, and grow replacement tissues from your own cells.
+            <div class="card-tabs" role="tablist">
+              <button class="card-tab active" type="button" data-tab="overview">Overview</button>
+              <button class="card-tab" type="button" data-tab="timeline">2026–2056</button>
+              <button class="card-tab" type="button" data-tab="usecases">Use Cases</button>
             </div>
-            <div class="timeline-steps">
-              <div class="step-box" data-horizon="h1">
-                <span class="step-label">2026–2030 (Now)</span>
-                Personalized mRNA cancer vaccines, base/prime gene editing, exosome delivery, precision fermentation, and gene resurrection mining.
+            <div class="card-panel active" data-panel="overview">
+              <div class="plain-explainer">
+                <strong>Plain English:</strong> Medicine shifts from one-size-fits-all pills to custom DNA typo-fixing, personalized mRNA cancer vaccines, microbe-brewed materials, and patient-grown replacement organs.
               </div>
-              <div class="step-box" data-horizon="h2">
-                <span class="step-label">2031–2040</span>
-                In-vivo cellular reprogramming, AI-designed de novo protein drugs, and microbial bio-foundries replacing petrochemicals.
-              </div>
-              <div class="step-box" data-horizon="h3">
-                <span class="step-label">2041–2056</span>
-                On-demand 3D-bioprinted vascular organs and multi-modal interventions extending healthy human lifespan.
+              <div class="arch-spec-box mode-architect-only">
+                <strong>Architect Specs:</strong> CRISPR base/prime editors, engineered exosome blood-brain-barrier vectors, neoantigen mRNA pipelines, precision fermentation, and vascular stem-cell bioprinting.
               </div>
             </div>
-            <div class="use-cases-box">
-              <h4>Key Use Cases</h4>
+            <div class="card-panel" data-panel="timeline">
+              <div class="timeline-steps">
+                <div class="step-box" data-horizon="h1"><span class="step-label">2026–2030</span>Personalized mRNA oncology, base editing, exosome delivery, precision fermentation.</div>
+                <div class="step-box" data-horizon="h2"><span class="step-label">2031–2040</span>In-vivo cellular reprogramming, AI de novo protein drugs, petrochemical-free bio-foundries.</div>
+                <div class="step-box" data-horizon="h3"><span class="step-label">2041–2056</span>On-demand 3D-bioprinted vascular organs and healthy human lifespan extension.</div>
+              </div>
+            </div>
+            <div class="card-panel" data-panel="usecases">
               <ul class="use-case-list">
-                <li><strong>Brain-Barrier Therapeutics:</strong> Exosomes delivering targeted drugs directly to Alzheimer’s or glioblastoma sites.</li>
-                <li><strong>Zero-Waitlist Transplants:</strong> Bioprinted kidneys and heart tissue grown with zero immune rejection.</li>
-                <li><strong>Decarbonized Materials:</strong> Engineered microbes brewing aviation fuels, proteins, and biodegradable plastics.</li>
+                <li><strong>Brain-Barrier Therapeutics:</strong> Exosomes delivering targeted drugs for Alzheimer’s &amp; glioblastoma.</li>
+                <li><strong>Zero-Waitlist Transplants:</strong> Bioprinted kidneys and heart tissue with zero immune rejection.</li>
+                <li><strong>Decarbonized Bio-Manufacturing:</strong> Microbes converting waste CO2 into jet fuel and polymers.</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <!-- Domain 6: Connectivity, 6G & BCIs -->
+        <!-- Pillar 6 -->
         <article class="domain-card">
-          <div
-            class="domain-image-wrap"
-            data-lightbox
-            data-title="6. Connectivity, Spatial Computing & Brain-Computer Interfaces"
-            data-desc="Satellite-to-6G networks power lightweight AR eyewear, holographic collaboration, and closed-loop neural interfaces."
-          >
-            <img
-              src="assets/images/connectivity-6g-bci-spatial.jpg"
-              alt="Person wearing sleek AR eyewear and a neural headband interacting with floating 3D holographic models linked to 6G satellite beams"
-              loading="lazy"
-            />
-            <span class="img-badge">Click to zoom</span>
+          <div class="domain-image-wrap" data-lightbox data-title="6. Connectivity, Spatial Computing & Brain-Computer Interfaces" data-desc="Satellite-to-6G networks power lightweight AR glasses, holographic collaboration, and closed-loop neural interfaces.">
+            <img src="assets/images/connectivity-6g-bci-spatial.jpg" alt="Person in AR eyewear and neural headband interacting with floating 3D holograms and 6G satellite beams" loading="lazy" />
+            <span class="img-badge">7 / 8 • Click to zoom</span>
           </div>
           <div class="domain-body">
             <div class="domain-title-row">
-              <h3>Connectivity, 6G &amp; Brain-Computer Interfaces</h3>
+              <h3>Connectivity, 6G &amp; Neural BCIs</h3>
               <span class="domain-num">Pillar 06</span>
             </div>
-            <div class="plain-explainer">
-              <strong>Simple Idea:</strong> Every square kilometer of Earth gets direct satellite-plus-6G coverage that doubles as an environmental radar, while glasses and neural interfaces turn intent directly into digital action.
+            <div class="card-tabs" role="tablist">
+              <button class="card-tab active" type="button" data-tab="overview">Overview</button>
+              <button class="card-tab" type="button" data-tab="timeline">2026–2056</button>
+              <button class="card-tab" type="button" data-tab="usecases">Use Cases</button>
             </div>
-            <div class="timeline-steps">
-              <div class="step-box" data-horizon="h1">
-                <span class="step-label">2026–2030 (Now)</span>
-                Direct-to-device satellite coverage, clinical BCIs restoring speech/cursor control, and lightweight multimodal AR glasses.
+            <div class="card-panel active" data-panel="overview">
+              <div class="plain-explainer">
+                <strong>Plain English:</strong> Satellites and 6G eliminate dead zones and double as environmental radar, while everyday AR eyewear and brain-computer interfaces turn human intent into action.
               </div>
-              <div class="step-box" data-horizon="h2">
-                <span class="step-label">2031–2040</span>
-                6G integrated sensing-and-communication, holographic telepresence, and high-resolution non-invasive neural wearables.
-              </div>
-              <div class="step-box" data-horizon="h3">
-                <span class="step-label">2041–2056</span>
-                Seamless terrestrial-orbital mesh and bidirectional neural interfaces delivering touch feedback from prosthetics.
+              <div class="arch-spec-box mode-architect-only">
+                <strong>Architect Specs:</strong> 3GPP Non-Terrestrial Networks (NTN), 6G Integrated Sensing &amp; Communication (ISAC), sub-5ms haptic volumetric streams, and closed-loop neural decoders.
               </div>
             </div>
-            <div class="use-cases-box">
-              <h4>Key Use Cases</h4>
+            <div class="card-panel" data-panel="timeline">
+              <div class="timeline-steps">
+                <div class="step-box" data-horizon="h1"><span class="step-label">2026–2030</span>Direct-to-device satellite coverage, clinical speech/cursor BCIs, lightweight AR glasses.</div>
+                <div class="step-box" data-horizon="h2"><span class="step-label">2031–2040</span>6G sensing-plus-comms, holographic telepresence, high-res non-invasive neural wearables.</div>
+                <div class="step-box" data-horizon="h3"><span class="step-label">2041–2056</span>Terrestrial-orbital optical mesh and bidirectional tactile-feedback neural interfaces.</div>
+              </div>
+            </div>
+            <div class="card-panel" data-panel="usecases">
               <ul class="use-case-list">
-                <li><strong>Sensory Restoration:</strong> Closed-loop BCIs letting robotic-limb users feel texture and grip pressure.</li>
-                <li><strong>Holographic Remote Surgery:</strong> Distributed specialists guiding tactile surgical robots in real time.</li>
-                <li><strong>Planetary Telemetry:</strong> 6G + LEO networks spotting wildfire ignition and methane leaks instantly anywhere.</li>
+                <li><strong>Sensory &amp; Motor Restoration:</strong> Closed-loop BCIs letting prosthetic users feel texture and grip force.</li>
+                <li><strong>Holographic Remote Surgery:</strong> Distributed surgical teams operating tactile robots in real time.</li>
+                <li><strong>Planetary Telemetry:</strong> 6G + LEO networks spotting wildfires and methane leaks globally.</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <!-- Domain 7: Space, Materials & Digital Trust -->
+        <!-- Pillar 7 -->
         <article class="domain-card">
-          <div
-            class="domain-image-wrap"
-            data-lightbox
-            data-title="7. Advanced Materials, Space Infrastructure & Digital Trust"
-            data-desc="Microgravity orbital factories produce ultra-pure optics while autonomous rovers build lunar habitats and cryptographic provenance secures digital truth."
-          >
-            <img
-              src="assets/images/space-materials-orbital-manufacturing.jpg"
-              alt="Orbital manufacturing station above Earth producing optical fibers, lunar 3D-printing rovers building a dome, and crystalline metamaterial hexagons"
-              loading="lazy"
-            />
-            <span class="img-badge">Click to zoom</span>
+          <div class="domain-image-wrap" data-lightbox data-title="7. Advanced Materials, Space Infrastructure & Digital Trust" data-desc="Microgravity orbital factories produce ultra-pure optics while lunar rovers build habitats and cryptographic provenance verifies digital truth.">
+            <img src="assets/images/space-materials-orbital-manufacturing.jpg" alt="Orbital manufacturing station, lunar 3D printing rovers, and self-healing metamaterials" loading="lazy" />
+            <span class="img-badge">8 / 8 • Click to zoom</span>
           </div>
           <div class="domain-body">
             <div class="domain-title-row">
-              <h3>Space Infrastructure, Materials &amp; Digital Trust</h3>
+              <h3>Space, Materials &amp; Digital Trust</h3>
               <span class="domain-num">Pillar 07</span>
             </div>
-            <div class="plain-explainer">
-              <strong>Simple Idea:</strong> Manufacturing moves into zero-gravity orbit for ultra-pure crystals and fibers, bridges get self-healing materials, and cryptographic “watermarks” verify what is real online.
+            <div class="card-tabs" role="tablist">
+              <button class="card-tab active" type="button" data-tab="overview">Overview</button>
+              <button class="card-tab" type="button" data-tab="timeline">2026–2056</button>
+              <button class="card-tab" type="button" data-tab="usecases">Use Cases</button>
             </div>
-            <div class="timeline-steps">
-              <div class="step-box" data-horizon="h1">
-                <span class="step-label">2026–2030 (Now)</span>
-                Digital provenance standards, preemptive AI defense, sovereign cloud “geopatriation,” and reusable heavy-lift launch.
+            <div class="card-panel active" data-panel="overview">
+              <div class="plain-explainer">
+                <strong>Plain English:</strong> Zero-gravity factories in orbit make ultra-pure optical fibers and medicines, bridges get self-healing materials, and unforgeable digital signatures prove what’s real online.
               </div>
-              <div class="step-box" data-horizon="h2">
-                <span class="step-label">2031–2040</span>
-                In-orbit satellite servicing, microgravity R&amp;D modules, and self-healing aerospace &amp; civil composites.
-              </div>
-              <div class="step-box" data-horizon="h3">
-                <span class="step-label">2041–2056</span>
-                Lunar in-situ resource utilization (ISRU), orbital semiconductor/fiber factories, and programmable matter.
+              <div class="arch-spec-box mode-architect-only">
+                <strong>Architect Specs:</strong> Reusable heavy-lift orbital logistics, microgravity ZBLAN fiber drawing, lunar regolith ISRU sintering, vascular self-healing composites, and C2PA provenance.
               </div>
             </div>
-            <div class="use-cases-box">
-              <h4>Key Use Cases</h4>
+            <div class="card-panel" data-panel="timeline">
+              <div class="timeline-steps">
+                <div class="step-box" data-horizon="h1"><span class="step-label">2026–2030</span>Digital provenance standards, preemptive AI defense, sovereign clouds, reusable launch.</div>
+                <div class="step-box" data-horizon="h2"><span class="step-label">2031–2040</span>In-orbit satellite servicing, microgravity R&amp;D modules, self-healing civil composites.</div>
+                <div class="step-box" data-horizon="h3"><span class="step-label">2041–2056</span>Lunar ISRU habitats, orbital semiconductor/fiber factories, and programmable matter.</div>
+              </div>
+            </div>
+            <div class="card-panel" data-panel="usecases">
               <ul class="use-case-list">
-                <li><strong>Microgravity Optics &amp; Pharma:</strong> Defect-free ZBLAN optical fibers and ultra-pure protein crystals grown in orbit.</li>
-                <li><strong>Self-Healing Bridges &amp; Turbines:</strong> Embedded vascular polymers detecting micro-cracks and sealing them automatically.</li>
-                <li><strong>Hardware-Signed Truth:</strong> Cryptographic provenance verifying every sensor feed, contract, and media clip.</li>
+                <li><strong>Microgravity Optics &amp; Pharma:</strong> Defect-free ZBLAN fibers and ultra-pure protein crystals made in orbit.</li>
+                <li><strong>Self-Healing Infrastructure:</strong> Bridges and turbine blades that detect micro-cracks and seal themselves.</li>
+                <li><strong>Hardware-Signed Truth:</strong> Cryptographic provenance verifying every sensor reading and media clip.</li>
               </ul>
             </div>
           </div>
@@ -477,147 +655,64 @@
       </div>
     </section>
 
-    <!-- Visual Convergence Diagram -->
-    <section id="convergence">
-      <div class="section-header">
-        <div>
-          <h2>How These Technologies Reinforce Each Other</h2>
-          <p>None of these breakthroughs happen in isolation. Each pillar unlocks the bottleneck of the next.</p>
-        </div>
-      </div>
-
-      <div class="diagram-panel">
-        <svg viewBox="0 0 1000 360" role="img" aria-label="Convergence loop between Energy, Compute and Quantum, AI and World Models, Robotics, Biotech, and Space">
-          <defs>
-            <linearGradient id="gCyan" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28" />
-              <stop offset="100%" stop-color="#6366f1" stop-opacity="0.28" />
-            </linearGradient>
-            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
-            </marker>
-          </defs>
-
-          <!-- Nodes -->
-          <rect x="30" y="130" width="175" height="92" rx="16" fill="url(#gCyan)" stroke="#22d3ee" stroke-width="1.6" />
-          <text x="117" y="168" text-anchor="middle" fill="#eef3ff" font-size="15" font-weight="700">Energy &amp; Grids</text>
-          <text x="117" y="191" text-anchor="middle" fill="#9eb0d3" font-size="12">SMRs, Fusion, V2G</text>
-
-          <rect x="285" y="28" width="185" height="92" rx="16" fill="url(#gCyan)" stroke="#818cf8" stroke-width="1.6" />
-          <text x="377" y="66" text-anchor="middle" fill="#eef3ff" font-size="15" font-weight="700">Compute &amp; Quantum</text>
-          <text x="377" y="89" text-anchor="middle" fill="#9eb0d3" font-size="12">Photonics, Logical Qubits</text>
-
-          <rect x="285" y="238" width="185" height="92" rx="16" fill="url(#gCyan)" stroke="#10b981" stroke-width="1.6" />
-          <text x="377" y="276" text-anchor="middle" fill="#eef3ff" font-size="15" font-weight="700">Biotech &amp; Materials</text>
-          <text x="377" y="299" text-anchor="middle" fill="#9eb0d3" font-size="12">mRNA, Base Edit, Bioprint</text>
-
-          <rect x="550" y="130" width="185" height="92" rx="16" fill="url(#gCyan)" stroke="#22d3ee" stroke-width="1.6" />
-          <text x="642" y="168" text-anchor="middle" fill="#eef3ff" font-size="15" font-weight="700">AI &amp; World Models</text>
-          <text x="642" y="191" text-anchor="middle" fill="#9eb0d3" font-size="12">Agents, Causal Physics</text>
-
-          <rect x="795" y="130" width="175" height="92" rx="16" fill="url(#gCyan)" stroke="#f59e0b" stroke-width="1.6" />
-          <text x="882" y="168" text-anchor="middle" fill="#eef3ff" font-size="15" font-weight="700">Robotics &amp; Space</text>
-          <text x="882" y="191" text-anchor="middle" fill="#9eb0d3" font-size="12">Humanoids, Orbit, 6G</text>
-
-          <!-- Arrows -->
-          <path d="M 205 152 L 282 88" stroke="#22d3ee" stroke-width="2" fill="none" marker-end="url(#arrow)" />
-          <text x="220" y="104" fill="#9eb0d3" font-size="11">Powers</text>
-
-          <path d="M 470 88 L 548 152" stroke="#22d3ee" stroke-width="2" fill="none" marker-end="url(#arrow)" />
-          <text x="488" y="104" fill="#9eb0d3" font-size="11">Trains &amp; Scales</text>
-
-          <path d="M 550 198 L 472 262" stroke="#22d3ee" stroke-width="2" fill="none" marker-end="url(#arrow)" />
-          <text x="492" y="250" fill="#9eb0d3" font-size="11">Discovers</text>
-
-          <path d="M 285 270 L 205 204" stroke="#22d3ee" stroke-width="2" fill="none" marker-end="url(#arrow)" />
-          <text x="190" y="255" fill="#9eb0d3" font-size="11">Better Batteries &amp; Fuels</text>
-
-          <path d="M 735 176 L 792 176" stroke="#22d3ee" stroke-width="2" fill="none" marker-end="url(#arrow)" />
-          <text x="742" y="164" fill="#9eb0d3" font-size="11">Embodies</text>
-        </svg>
-      </div>
-    </section>
-
-    <!-- Industry Playbook -->
+    <!-- Goal-Based Industry Impact Playbook -->
     <section id="sectors">
       <div class="section-header">
         <div>
-          <h2>Sector-by-Sector Impact Playbook</h2>
-          <p>How six foundational industries transform between the next decade (2026–2035) and the 2040s–2050s.</p>
+          <h2>Industry Playbook by Strategic Goal</h2>
+          <p>Filter sectors by the outcome you care about most—from decarbonization and labor automation to healthspan and cyber resilience.</p>
         </div>
       </div>
 
+      <div class="goal-filters" role="group" aria-label="Filter sectors by strategic goal">
+        <button class="tab-btn goal-btn active" type="button" data-goal="all">All Sectors</button>
+        <button class="tab-btn goal-btn" type="button" data-goal="decarbonize">Decarbonize &amp; Power</button>
+        <button class="tab-btn goal-btn" type="button" data-goal="automate">Automate Physical Work</button>
+        <button class="tab-btn goal-btn" type="button" data-goal="health">Extend Healthspan</button>
+        <button class="tab-btn goal-btn" type="button" data-goal="secure">Secure Digital Trust</button>
+      </div>
+
       <div class="sector-grid">
-        <article class="sector-card">
+        <article class="sector-card" data-goals="health,automate">
           <h3>Healthcare &amp; Pharma</h3>
-          <div class="sector-phase">
-            <strong>2026–2035</strong>
-            Personalized mRNA cancer vaccines, CRISPR base editing, quantum-assisted drug design, and hospital logistics bots.
-          </div>
-          <div class="sector-phase">
-            <strong>2036–2056</strong>
-            On-demand 3D-bioprinted replacement organs, brain-barrier exosome therapies, and proactive longevity medicine.
-          </div>
+          <div class="sector-phase"><strong>2026–2035</strong>Personalized mRNA cancer vaccines, base editing, quantum drug simulation, hospital logistics bots.</div>
+          <div class="sector-phase"><strong>2036–2056</strong>On-demand 3D-bioprinted organs, brain-barrier exosome therapies, proactive longevity care.</div>
+          <span class="sector-stack-tag">HLD Layers: 2 + 4 + 5</span>
         </article>
 
-        <article class="sector-card">
+        <article class="sector-card" data-goals="decarbonize,secure">
           <h3>Energy &amp; Utilities</h3>
-          <div class="sector-phase">
-            <strong>2026–2035</strong>
-            Everything-to-Grid virtual power plants, sodium-ion storage parks, SMRs for AI clusters, and radiative urban cooling.
-          </div>
-          <div class="sector-phase">
-            <strong>2036–2056</strong>
-            Commercial fusion baseload, superconducting regional transmission, and gigaton carbon &amp; PFAS remediation.
-          </div>
+          <div class="sector-phase"><strong>2026–2035</strong>Everything-to-Grid VPPs, sodium-ion storage, SMRs for AI data centers, radiative urban cooling.</div>
+          <div class="sector-phase"><strong>2036–2056</strong>Commercial fusion baseload, superconducting grids, gigaton carbon &amp; PFAS remediation.</div>
+          <span class="sector-stack-tag">HLD Layers: 1 + 3 + 4</span>
         </article>
 
-        <article class="sector-card">
+        <article class="sector-card" data-goals="automate,decarbonize">
           <h3>Manufacturing &amp; Logistics</h3>
-          <div class="sector-phase">
-            <strong>2026–2035</strong>
-            Sim-to-real humanoid workers, generative CAD/CAM engineering, and lights-out automated fulfillment centers.
-          </div>
-          <div class="sector-phase">
-            <strong>2036–2056</strong>
-            Self-reconfiguring autonomous factories, self-healing structural composites, and orbital microgravity manufacturing.
-          </div>
+          <div class="sector-phase"><strong>2026–2035</strong>Sim-to-real humanoid workers, generative CAD/CAM, lights-out automated warehouses.</div>
+          <div class="sector-phase"><strong>2036–2056</strong>Self-reconfiguring factories, self-healing structural composites, orbital microgravity production.</div>
+          <span class="sector-stack-tag">HLD Layers: 1 + 2 + 4</span>
         </article>
 
-        <article class="sector-card">
+        <article class="sector-card" data-goals="secure">
           <h3>Finance &amp; Cybersecurity</h3>
-          <div class="sector-phase">
-            <strong>2026–2035</strong>
-            Post-quantum lattice cryptography migration, preemptive AI defense, confidential computing, and digital provenance.
-          </div>
-          <div class="sector-phase">
-            <strong>2036–2056</strong>
-            Autonomous cryptographic immune architectures and real-time mathematically verifiable AI audit trails.
-          </div>
+          <div class="sector-phase"><strong>2026–2035</strong>Post-quantum lattice migration, preemptive AI defense, confidential TEEs, digital provenance.</div>
+          <div class="sector-phase"><strong>2036–2056</strong>Autonomous cryptographic immune fabrics and mathematically verifiable AI audit trails.</div>
+          <span class="sector-stack-tag">HLD Layers: 3 + 4</span>
         </article>
 
-        <article class="sector-card">
+        <article class="sector-card" data-goals="decarbonize,health,automate">
           <h3>Food &amp; Agriculture</h3>
-          <div class="sector-phase">
-            <strong>2026–2035</strong>
-            Precision fermentation proteins, solar weeding/harvesting micro-bots, and heat/drought-tolerant gene-edited crops.
-          </div>
-          <div class="sector-phase">
-            <strong>2036–2056</strong>
-            Closed-loop urban vertical bio-farms and zero-synthetic-fertilizer biological nitrogen fixation.
-          </div>
+          <div class="sector-phase"><strong>2026–2035</strong>Precision fermentation proteins, solar weeding/harvesting bots, drought-resilient edited crops.</div>
+          <div class="sector-phase"><strong>2036–2056</strong>Closed-loop vertical bio-farms and zero-synthetic-fertilizer biological nitrogen fixation.</div>
+          <span class="sector-stack-tag">HLD Layers: 1 + 2 + 4</span>
         </article>
 
-        <article class="sector-card">
+        <article class="sector-card" data-goals="automate,decarbonize,secure">
           <h3>Aerospace &amp; Mobility</h3>
-          <div class="sector-phase">
-            <strong>2026–2035</strong>
-            Electric/hybrid regional aviation, autonomous freight corridors, reusable heavy launch, and direct-to-device satellites.
-          </div>
-          <div class="sector-phase">
-            <strong>2036–2056</strong>
-            Ultra-fast clean point-to-point transit, lunar industrial outposts, and autonomous deep-space exploration fleets.
-          </div>
+          <div class="sector-phase"><strong>2026–2035</strong>Electric/hybrid regional flight, autonomous freight, reusable heavy launch, direct-to-device satellites.</div>
+          <div class="sector-phase"><strong>2036–2056</strong>Clean point-to-point transit, lunar ISRU outposts, autonomous deep-space exploration fleets.</div>
+          <span class="sector-stack-tag">HLD Layers: 1 + 2 + 3</span>
         </article>
       </div>
     </section>
@@ -626,35 +721,35 @@
     <section id="risks">
       <div class="section-header">
         <div>
-          <h2>Critical Bottlenecks &amp; Governance Challenges</h2>
-          <p>Physical, security, and societal constraints that will determine how fast the 30-year roadmap unfolds.</p>
+          <h2>Critical Bottlenecks &amp; Governance Constraints</h2>
+          <p>Physics, security, and policy limits that dictate real-world deployment speed through 2056.</p>
         </div>
       </div>
 
       <div class="risk-grid">
         <article class="risk-card">
-          <h3>1. Energy, Water &amp; Minerals</h3>
-          <p>AI clusters and electrification require massive grid expansion, cooling efficiency, and abundant alternatives like sodium-ion and DLE.</p>
+          <h3>1. Energy, Thermal &amp; Mineral Limits</h3>
+          <p>AI clusters and electrification demand grid expansion, radiative/liquid cooling, and non-scarce chemistries (sodium-ion, DLE).</p>
         </article>
         <article class="risk-card">
           <h3>2. Post-Quantum Deadline</h3>
-          <p>Encrypted data harvested today can be unlocked once fault-tolerant quantum machines arrive—making 2026–2030 migration urgent.</p>
+          <p>Data harvested today can be decrypted once fault-tolerant QPUs mature—making 2026–2030 lattice migration urgent.</p>
         </article>
         <article class="risk-card">
-          <h3>3. Digital Trust &amp; Deepfakes</h3>
-          <p>Ubiquitous synthetic media and autonomous agents require universal cryptographic provenance and mechanistic interpretability.</p>
+          <h3>3. Epistemic Security &amp; Provenance</h3>
+          <p>Synthetic media and autonomous agents require universal hardware-signed provenance and mechanistic interpretability.</p>
         </article>
         <article class="risk-card">
-          <h3>4. Geopatriation &amp; Blocs</h3>
-          <p>Export controls and sovereign cloud mandates risk fragmenting global R&amp;D into incompatible regional technology stacks.</p>
+          <h3>4. Geopatriation &amp; Tech Blocs</h3>
+          <p>Export controls and sovereign cloud mandates risk splitting global R&amp;D into incompatible regional stacks.</p>
         </article>
         <article class="risk-card">
           <h3>5. Biosecurity &amp; Physical Safety</h3>
-          <p>Democratized gene synthesis and autonomous physical robots require verifiable safety guardrails and international oversight.</p>
+          <p>Accessible gene synthesis and embodied robots demand DNA screening, hardware kill-switches, and global oversight.</p>
         </article>
         <article class="risk-card">
-          <h3>6. Workforce Transition</h3>
-          <p>Simultaneous cognitive and physical automation will reshape labor markets, demanding continuous reskilling and inclusive policy.</p>
+          <h3>6. Workforce &amp; Social Transition</h3>
+          <p>Simultaneous cognitive and physical automation requires continuous reskilling and human-centered deployment policies.</p>
         </article>
       </div>
     </section>
@@ -662,14 +757,15 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>Emerging Technologies &amp; Use-Case Roadmap (2026–2056) • Visual Web Edition</span>
+      <span>Tech Horizon 2026–2056 • Interactive Visual &amp; HLD Architecture Edition</span>
       <span>
-        Source Report: <a href="docs/latest-technologies-and-use-cases-2026-2056.md">docs/latest-technologies-and-use-cases-2026-2056.md</a>
+        <a href="docs/latest-technologies-and-use-cases-2026-2056.md">Full Markdown Report</a> •
+        <a href="https://github.com/sivamohanbabu/emerging-technologies-roadmap-2026-2056">GitHub Repository</a>
       </span>
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
+  <!-- Enhanced Lightbox Modal -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
     <div class="lightbox-inner">
       <img id="lightbox-img" src="" alt="" />
@@ -678,7 +774,11 @@
           <h4 id="lightbox-title"></h4>
           <p id="lightbox-desc"></p>
         </div>
-        <button id="lightbox-close" class="btn" type="button">Close ✕</button>
+        <div class="lightbox-controls">
+          <button id="lightbox-prev" class="btn" type="button">← Prev</button>
+          <button id="lightbox-next" class="btn" type="button">Next →</button>
+          <button id="lightbox-close" class="btn" type="button">Close ✕</button>
+        </div>
       </div>
     </div>
   </div>
